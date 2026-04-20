@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyxscript.net/releases/2026.3.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script>
+    <title>Skills Test</title>
+
+    <style>
+        body {
+            background-color: rgba(157, 76, 159, 0.682);
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .container {
+            color: black;
+            background-color: #d5b5d8;
+            width: 450px;
+            height: 530px;
+            padding: 0 20px;
+            box-shadow: 10px 10px 5px 0px rgba(0,0,0,0.75);
+        }
+
+        .graph {
+            background-color: #d5b5d8;
+            width: 700px;
+            height: 530px;
+            padding: 0 20px;
+            box-shadow: 10px 10px 5px 0px rgba(0,0,0,0.75);
+        }
+
+        div {
+            font-size: 15px;
+            margin-bottom: 15px;
+            padding: 5px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 10px;
+        }
+    </style>
+
+    <py-config>
+        packages = ['numpy', 'matplotlib']
+    </py-config>
+</head>
+
+<body>
+    <div class="container">
+        <div id="div">
+            <h1>Attendance Tracker</h1>
+            <form>
+                <select id="day">
+                    <option value="">Select Day</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                </select>
+
+                <input type="number" id="absence" placeholder="Enter your absence(s)"><br>
+
+                <input type="button" py-click="computing_attendance" value="Submit">
+            </form>
+        </div>
+    </div>
+
+    <div class="graph">
+        <div id="output"></div>
+    </div>
+
+    <py-script src="main.py"></py-script>
+</body>
+</html>
